@@ -110,20 +110,21 @@
   }
   
   function saveStateForUndo() {
-    historyStack.push({
+    historyStack = [...historyStack, {
       grid: cloneGrid(grid),
       score,
       moves,
       elapsedTime
-    })
+    }]
     if (historyStack.length > MAX_UNDO) {
-      historyStack.shift()
+      historyStack = historyStack.slice(1)
     }
   }
   
   function handleUndo() {
     if (historyStack.length === 0) return
-    const prev = historyStack.pop()
+    const prev = historyStack[historyStack.length - 1]
+    historyStack = historyStack.slice(0, -1)
     grid = prev.grid
     score = prev.score
     moves = prev.moves
@@ -169,13 +170,13 @@
     const result = move(grid, direction)
     if (!result.moved) return
     
-    historyStack.push(snapshot)
-    if (historyStack.length > MAX_UNDO) historyStack.shift()
+    historyStack = [...historyStack, snapshot]
+    if (historyStack.length > MAX_UNDO) historyStack = historyStack.slice(1)
     
     grid = result.grid
     score += result.scoreGained
     moves++
-    moveSequence.push(direction)
+    moveSequence = [...moveSequence, direction]
     
     if (result.scoreGained > 0) {
       SoundManager.merge(result.mergedValues[0])
@@ -331,7 +332,7 @@
         grid = result.grid
         score += result.scoreGained
         moves++
-        moveSequence.push(dir)
+        moveSequence = [...moveSequence, dir]
         addRandomTile(grid)
       }
       moveIdx++

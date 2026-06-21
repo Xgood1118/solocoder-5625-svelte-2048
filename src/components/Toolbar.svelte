@@ -8,9 +8,7 @@
   
   const dispatch = createEventDispatcher()
   
-  function getUndoLabel() {
-    return isReplaying ? '复盘中' : undoCount > 0 ? `撤销 (${undoCount})` : '撤销'
-  }
+  $: undoLabel = isReplaying ? '复盘中' : undoCount > 0 ? `撤销 (${undoCount})` : '撤销'
 </script>
 
 <div class="toolbar">
@@ -22,7 +20,7 @@
       title="撤销上一步（最多5步）"
     >
       <span class="tool-icon">↶</span>
-      <span class="tool-label">{getUndoLabel()}</span>
+      <span class="tool-label">{undoLabel}</span>
     </button>
   </div>
   
