@@ -1,0 +1,218 @@
+:root {
+  --transition-duration: 200ms;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+}
+
+[data-theme="default"] {
+  --bg-primary: #faf8ef;
+  --bg-secondary: #bbada0;
+  --bg-cell: #cdc1b4;
+  --text-primary: #776e65;
+  --text-secondary: #f9f6f2;
+  --text-dark: #776e65;
+  --accent: #edc22e;
+  --overlay-bg: rgba(238, 228, 218, 0.73);
+  --btn-bg: #8f7a66;
+  --btn-text: #f9f6f2;
+  --btn-hover: #9f8b77;
+  
+  --tile-2-bg: #eee4da;
+  --tile-2-text: #776e65;
+  --tile-4-bg: #ede0c8;
+  --tile-4-text: #776e65;
+  --tile-8-bg: #f2b179;
+  --tile-8-text: #f9f6f2;
+  --tile-16-bg: #f59563;
+  --tile-16-text: #f9f6f2;
+  --tile-32-bg: #f67c5f;
+  --tile-32-text: #f9f6f2;
+  --tile-64-bg: #f65e3b;
+  --tile-64-text: #f9f6f2;
+  --tile-128-bg: #edcf72;
+  --tile-128-text: #f9f6f2;
+  --tile-256-bg: #edcc61;
+  --tile-256-text: #f9f6f2;
+  --tile-512-bg: #edc850;
+  --tile-512-text: #f9f6f2;
+  --tile-1024-bg: #edc53f;
+  --tile-1024-text: #f9f6f2;
+  --tile-2048-bg: #edc22e;
+  --tile-2048-text: #f9f6f2;
+  --tile-super-bg: #3c3a32;
+  --tile-super-text: #f9f6f2;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-cell: #0f3460;
+  --text-primary: #e8e8e8;
+  --text-secondary: #e8e8e8;
+  --text-dark: #1a1a2e;
+  --accent: #e94560;
+  --overlay-bg: rgba(15, 52, 96, 0.85);
+  --btn-bg: #e94560;
+  --btn-text: #fff;
+  --btn-hover: #ff6b6b;
+  
+  --tile-2-bg: #2a2a4a;
+  --tile-2-text: #e8e8e8;
+  --tile-4-bg: #3a3a5a;
+  --tile-4-text: #e8e8e8;
+  --tile-8-bg: #533483;
+  --tile-8-text: #fff;
+  --tile-16-bg: #6b4e9e;
+  --tile-16-text: #fff;
+  --tile-32-bg: #8b5cf6;
+  --tile-32-text: #fff;
+  --tile-64-bg: #a855f7;
+  --tile-64-text: #fff;
+  --tile-128-bg: #c026d3;
+  --tile-128-text: #fff;
+  --tile-256-bg: #db2777;
+  --tile-256-text: #fff;
+  --tile-512-bg: #ec4899;
+  --tile-512-text: #fff;
+  --tile-1024-bg: #f43f5e;
+  --tile-1024-text: #fff;
+  --tile-2048-bg: #ef4444;
+  --tile-2048-text: #fff;
+  --tile-super-bg: #fafafa;
+  --tile-super-text: #1a1a2e;
+}
+
+[data-theme="candy"] {
+  --bg-primary: #fce4ec;
+  --bg-secondary: #f8bbd0;
+  --bg-cell: #f48fb1;
+  --text-primary: #880e4f;
+  --text-secondary: #fff;
+  --text-dark: #880e4f;
+  --accent: #e91e63;
+  --overlay-bg: rgba(252, 228, 236, 0.9);
+  --btn-bg: #e91e63;
+  --btn-text: #fff;
+  --btn-hover: #c2185b;
+  
+  --tile-2-bg: #f8bbd0;
+  --tile-2-text: #880e4f;
+  --tile-4-bg: #f48fb1;
+  --tile-4-text: #fff;
+  --tile-8-bg: #ce93d8;
+  --tile-8-text: #fff;
+  --tile-16-bg: #ba68c8;
+  --tile-16-text: #fff;
+  --tile-32-bg: #ab47bc;
+  --tile-32-text: #fff;
+  --tile-64-bg: #9c27b0;
+  --tile-64-text: #fff;
+  --tile-128-bg: #ffb74d;
+  --tile-128-text: #fff;
+  --tile-256-bg: #ff9800;
+  --tile-256-text: #fff;
+  --tile-512-bg: #ff5722;
+  --tile-512-text: #fff;
+  --tile-1024-bg: #ff4081;
+  --tile-1024-text: #fff;
+  --tile-2048-bg: #f50057;
+  --tile-2048-text: #fff;
+  --tile-super-bg: #4a148c;
+  --tile-super-text: #fff;
+}
+
+[data-theme="forest"] {
+  --bg-primary: #e8f5e9;
+  --bg-secondary: #a5d6a7;
+  --bg-cell: #81c784;
+  --text-primary: #1b5e20;
+  --text-secondary: #fff;
+  --text-dark: #1b5e20;
+  --accent: #4caf50;
+  --overlay-bg: rgba(232, 245, 233, 0.9);
+  --btn-bg: #2e7d32;
+  --btn-text: #fff;
+  --btn-hover: #388e3c;
+  
+  --tile-2-bg: #c8e6c9;
+  --tile-2-text: #1b5e20;
+  --tile-4-bg: #a5d6a7;
+  --tile-4-text: #1b5e20;
+  --tile-8-bg: #81c784;
+  --tile-8-text: #fff;
+  --tile-16-bg: #66bb6a;
+  --tile-16-text: #fff;
+  --tile-32-bg: #4caf50;
+  --tile-32-text: #fff;
+  --tile-64-bg: #43a047;
+  --tile-64-text: #fff;
+  --tile-128-bg: #8d6e63;
+  --tile-128-text: #fff;
+  --tile-256-bg: #795548;
+  --tile-256-text: #fff;
+  --tile-512-bg: #6d4c41;
+  --tile-512-text: #fff;
+  --tile-1024-bg: #ffd54f;
+  --tile-1024-text: #1b5e20;
+  --tile-2048-bg: #ffca28;
+  --tile-2048-text: #1b5e20;
+  --tile-super-bg: #2e7d32;
+  --tile-super-text: #fff;
+}
+
+[data-theme="ocean"] {
+  --bg-primary: #e3f2fd;
+  --bg-secondary: #90caf9;
+  --bg-cell: #64b5f6;
+  --text-primary: #0d47a1;
+  --text-secondary: #fff;
+  --text-dark: #0d47a1;
+  --accent: #2196f3;
+  --overlay-bg: rgba(227, 242, 253, 0.9);
+  --btn-bg: #1565c0;
+  --btn-text: #fff;
+  --btn-hover: #1976d2;
+  
+  --tile-2-bg: #bbdefb;
+  --tile-2-text: #0d47a1;
+  --tile-4-bg: #90caf9;
+  --tile-4-text: #fff;
+  --tile-8-bg: #64b5f6;
+  --tile-8-text: #fff;
+  --tile-16-bg: #42a5f5;
+  --tile-16-text: #fff;
+  --tile-32-bg: #2196f3;
+  --tile-32-text: #fff;
+  --tile-64-bg: #1e88e5;
+  --tile-64-text: #fff;
+  --tile-128-bg: #00acc1;
+  --tile-128-text: #fff;
+  --tile-256-bg: #00bcd4;
+  --tile-256-text: #fff;
+  --tile-512-bg: #26c6da;
+  --tile-512-text: #fff;
+  --tile-1024-bg: #4dd0e1;
+  --tile-1024-text: #0d47a1;
+  --tile-2048-bg: #00e5ff;
+  --tile-2048-text: #0d47a1;
+  --tile-super-bg: #006064;
+  --tile-super-text: #fff;
+}
